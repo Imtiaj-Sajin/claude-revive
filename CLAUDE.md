@@ -1,4 +1,4 @@
-﻿# claude-revive: instructions for Claude Code
+# claude-revive: instructions for Claude Code
 
 You are running inside the **claude-revive** repo. Your job is to help the user set up (or operate) a Windows PC
 that brings a *control* Claude Code session back by itself after a power cut or restart, so the user can keep
