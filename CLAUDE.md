@@ -1,4 +1,4 @@
-# claude-revive: instructions for Claude Code
+﻿# claude-revive: instructions for Claude Code
 
 You are running inside the **claude-revive** repo. Your job is to help the user set up (or operate) a Windows PC
 that brings a *control* Claude Code session back by itself after a power cut or restart, so the user can keep
@@ -23,8 +23,8 @@ Go step by step and confirm each risky step. Do not batch them silently.
    - Mitigations: PC in a locked room, strong account password, BitLocker/Device Encryption if available, 2-step verification on the account.
    If the user declines, stop; without auto-login the PC waits at the sign-in screen after a power cut and nothing works.
 3. **Ask which sessions** the user may want to restore (project name + folder). Use neutral names (`projectA`...) only if the user wants; real names are fine in their *local* `config\sessions.json`.
-4. Run `powershell -ExecutionPolicy Bypass -File scripts\install.ps1` (add `-SkipPower` if the user does not want sleep settings changed). It creates `config\sessions.json`, trusts folders, registers the logon task.
-5. **Auto-login:** if the user said yes, run `scripts\get-autologon.ps1`. It downloads Microsoft's Autologon, verifies the signature and opens the window. Tell the user to enter their account password there and click Enable. For a Microsoft account they may first need Settings > Accounts > Sign-in options > turn **off** "only allow Windows Hello sign-in for Microsoft accounts on this device". Use the account password, not the PIN.
+4. Run the commands in `docs/SETUP-COMMANDS.md` steps 1-4 **one at a time**, telling the user what each does (config, folder trust, logon task, optional no-sleep). There is no installer script; skip step 4 (sleep) if the user does not want it.
+5. **Auto-login:** if the user said yes, run step 5 of `docs/SETUP-COMMANDS.md` (download Microsoft's Autologon, verify the signature, open it). Tell the user to enter their account password there and click Enable. For a Microsoft account they may first need Settings > Accounts > Sign-in options > turn **off** "only allow Windows Hello sign-in for Microsoft accounts on this device". Use the account password, not the PIN.
 6. **BIOS:** you cannot do this. Show `docs/BIOS.md` and ask the user to set "Restore on AC Power Loss" to **Power On**. Ask them which motherboard they have; you can look it up with `Get-CimInstance Win32_BaseBoard`.
 7. **Verify:** run `scripts\status.ps1` and `scripts\boot-recover.ps1 -DryRun`. Then tell the user to do the **unplug test** (README, step 3): shut down, unplug 10 s, plug in, wait 3 minutes, check the phone.
 
