@@ -1,0 +1,5 @@
+# your personal config and runtime state never get committed
+config/sessions.json
+state/
+*.bak-revive
+*.log

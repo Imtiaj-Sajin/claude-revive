@@ -1,0 +1,7 @@
+{
+  "control": { "name": "Revive-Control", "path": "C:\\path\\to\\claude-revive" },
+  "sessions": {
+    "projectA": "D:\\work\\project-a",
+    "projectB": "D:\\work\\project-b"
+  }
+}
