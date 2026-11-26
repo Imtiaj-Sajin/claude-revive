@@ -43,8 +43,8 @@ No. The thing that comes back after a power cut *is* a Claude Code session; the 
 | `scripts/boot-recover.ps1` | Classifies the restart from the Windows event log, builds a report, starts the control session (3 tries) |
 | `scripts/open-session.ps1` | Opens any session with Remote Control: no duplicates, no trust prompt |
 | `scripts/trust.js` | Pre-accepts Claude Code's "trust this folder" prompt for a path |
-| `scripts/install.ps1` / `uninstall.ps1` / `status.ps1` | Setup, removal, health check |
-| `scripts/get-autologon.ps1` | Downloads Microsoft Autologon, verifies its signature, opens it |
+| `scripts/status.ps1` | Health check |
+| [`docs/SETUP-COMMANDS.md`](docs/SETUP-COMMANDS.md) | The exact setup commands Claude runs for you (there is **no installer**) |
 | `config/sessions.json` (yours, git-ignored) | Control session name/folder and your named projects |
 
 ## How the boot decision works
